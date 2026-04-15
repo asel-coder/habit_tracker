@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "dgSpecHash": "3J0zrqevNEk=",
+  "success": false,
+  "projectFilePath": "/Users/katerynamelnykova/Documents/Rosenheim/Semester6/WebServices/Pawgress/Pawgress/frontend/frontend.esproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1012",
+      "level": "Error",
+      "message": "Platform version is not present for one or more target frameworks, even though they have specified a platform: net6.0-none",
+      "projectPath": "/Users/katerynamelnykova/Documents/Rosenheim/Semester6/WebServices/Pawgress/Pawgress/frontend/frontend.esproj",
+      "filePath": "/Users/katerynamelnykova/Documents/Rosenheim/Semester6/WebServices/Pawgress/Pawgress/frontend/frontend.esproj",
+      "targetGraphs": []
+    }
+  ]
+}

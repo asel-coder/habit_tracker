@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/katerynamelnykova/Documents/Rosenheim/Semester6/WebServices/Pawgress/Pawgress/frontend/frontend.esproj": {}
+  },
+  "projects": {
+    "/Users/katerynamelnykova/Documents/Rosenheim/Semester6/WebServices/Pawgress/Pawgress/frontend/frontend.esproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/katerynamelnykova/Documents/Rosenheim/Semester6/WebServices/Pawgress/Pawgress/frontend/frontend.esproj",
+        "projectName": "frontend",
+        "projectPath": "/Users/katerynamelnykova/Documents/Rosenheim/Semester6/WebServices/Pawgress/Pawgress/frontend/frontend.esproj",
+        "packagesPath": "/Users/katerynamelnykova/.nuget/packages/",
+        "outputPath": "/Users/katerynamelnykova/Documents/Rosenheim/Semester6/WebServices/Pawgress/Pawgress/frontend/obj/",
+        "projectStyle": "PackageReference",
+        "UsingMicrosoftNETSdk": false,
+        "configFilePaths": [
+          "/Users/katerynamelnykova/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net6.0-none": {
+            "targetAlias": "net6.0",
+            "projectReferences": {}
+          }
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net6.0-none": {
+          "targetAlias": "net6.0"
+        }
+      }
+    }
+  }
+}
