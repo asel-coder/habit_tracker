@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/Users/katerynamelnykova/Documents/Rosenheim/Semester6/WebServices/Pawgress/Pawgress/Pawgress.Server/Pawgress.Server.csproj": {}
+    "C:\\Users\\user\\habit_pawgress\\Pawgress\\Pawgress.Server\\Pawgress.Server.csproj": {}
   },
   "projects": {
-    "/Users/katerynamelnykova/Documents/Rosenheim/Semester6/WebServices/Pawgress/Pawgress/Pawgress.Server/Pawgress.Server.csproj": {
+    "C:\\Users\\user\\habit_pawgress\\Pawgress\\Pawgress.Server\\Pawgress.Server.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/katerynamelnykova/Documents/Rosenheim/Semester6/WebServices/Pawgress/Pawgress/Pawgress.Server/Pawgress.Server.csproj",
+        "projectUniqueName": "C:\\Users\\user\\habit_pawgress\\Pawgress\\Pawgress.Server\\Pawgress.Server.csproj",
         "projectName": "Pawgress.Server",
-        "projectPath": "/Users/katerynamelnykova/Documents/Rosenheim/Semester6/WebServices/Pawgress/Pawgress/Pawgress.Server/Pawgress.Server.csproj",
-        "packagesPath": "/Users/katerynamelnykova/.nuget/packages/",
-        "outputPath": "/Users/katerynamelnykova/Documents/Rosenheim/Semester6/WebServices/Pawgress/Pawgress/Pawgress.Server/obj/",
+        "projectPath": "C:\\Users\\user\\habit_pawgress\\Pawgress\\Pawgress.Server\\Pawgress.Server.csproj",
+        "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\user\\habit_pawgress\\Pawgress\\Pawgress.Server\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/katerynamelnykova/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -47,6 +47,14 @@
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
               "version": "[10.0.5, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.6, )"
+            },
+            "Microsoft.EntityFrameworkCore.InMemory": {
+              "target": "Package",
+              "version": "[10.0.6, )"
             },
             "Microsoft.Extensions.Http.Resilience": {
               "target": "Package",
@@ -96,7 +104,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.201/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
