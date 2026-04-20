@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 
 using Pawgress.Server.Services;
-using Pawgress.Server.Dtos;
+using Pawgress.Server.DTOs.GameState;
 
 namespace Pawgress.Server.Controllers;
 
@@ -40,5 +40,29 @@ public class GameStateController : ControllerBase
         };
 
         return Ok(response);
+    }
+
+        [HttpPut]
+    [Authorize]
+    public async Task<IActionResult> UpdateGameState([FromBody] UpdateGameStateRequestDto request)
+    {
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (string.IsNullOrEmpty(userId))
+            return Unauthorized();
+
+            try
+        {
+            await _service.UpdateGameStateAsync(userId, request);
+            return Ok(new { success = true });
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { success = false, message = ex.Message });
+        }
+        catch (Exception)
+        {
+            return NotFound(new { success = false });
+        }
     }
 }

@@ -8,6 +8,7 @@ using FluentAssertions;
 using Pawgress.Server.Models;
 using Pawgress.Server.Services;
 using Pawgress.Server.Repositories;
+using Pawgress.Server.DTOs.GameState;
 
 namespace Pawgress.UnitTests.Services;
 
@@ -16,7 +17,6 @@ public class GameStateServiceTests
     [Fact]
     public async Task Should_Create_GameState_When_Not_Exists()
     {
-        // Arrange
         var mockRepo = new Mock<IGameStateRepository>();
 
         mockRepo.Setup(r => r.GetByUserIdAsync(It.IsAny<string>()))
@@ -24,10 +24,8 @@ public class GameStateServiceTests
 
         var service = new GameStateService(mockRepo.Object);
 
-        // Act
         var result = await service.GetOrCreateGameStateAsync("user1");
 
-        // Assert
         result.Should().NotBeNull();
         result.UserId.Should().Be("user1");
         result.Money.Should().Be(0);
@@ -39,7 +37,6 @@ public class GameStateServiceTests
     [Fact]
     public async Task Should_Fix_Negative_Money()
     {
-        // Arrange
         var gameState = new GameState
         {
             UserId = "user1",
@@ -53,10 +50,8 @@ public class GameStateServiceTests
 
         var service = new GameStateService(mockRepo.Object);
 
-        // Act
         var result = await service.GetOrCreateGameStateAsync("user1");
 
-        // Assert
         result.Money.Should().Be(0);
         mockRepo.Verify(r => r.SaveChangesAsync(), Times.Once);
     }
@@ -64,7 +59,6 @@ public class GameStateServiceTests
     [Fact]
     public async Task Should_Fix_Default_LastLogin()
     {
-        // Arrange
         var gameState = new GameState
         {
             UserId = "user1",
@@ -78,23 +72,19 @@ public class GameStateServiceTests
 
         var service = new GameStateService(mockRepo.Object);
 
-        // Act
         var result = await service.GetOrCreateGameStateAsync("user1");
 
-        // Assert
-        result.LastLogin.Should().NotBe(default);
+        result.LastLogin.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
         mockRepo.Verify(r => r.SaveChangesAsync(), Times.Once);
     }
 
     [Fact]
-    public async Task Should_Handle_Incomplete_Data()
+    public async Task Should_Not_Save_When_Data_Is_Valid()
     {
         var gameState = new GameState
         {
             UserId = "user1",
-            Money = 0,
-            ActivePetId = null,
-            ActiveBackground = null,
+            Money = 10,
             LastLogin = DateTime.UtcNow
         };
 
@@ -104,12 +94,78 @@ public class GameStateServiceTests
 
         var service = new GameStateService(repo.Object);
 
-        var result = await service.GetOrCreateGameStateAsync("user1");
+        await service.GetOrCreateGameStateAsync("user1");
 
-        result.Should().NotBeNull();
-        result.ActivePetId.Should().BeNull();
+        repo.Verify(r => r.SaveChangesAsync(), Times.Never);
     }
 
-    
-}
+    [Fact]
+    public async Task UpdateGameState_ShouldUpdateFields()
+    {
+        var mockRepo = new Mock<IGameStateRepository>();
 
+        var gameState = new GameState
+        {
+            UserId = "user1",
+            Money = 100
+        };
+
+        mockRepo.Setup(r => r.GetByUserIdAsync("user1"))
+                .ReturnsAsync(gameState);
+
+        var service = new GameStateService(mockRepo.Object);
+
+        var request = new UpdateGameStateRequestDto
+        {
+            ActivePetId = "pet1",
+            ActiveBackgroundId = "bg1",
+            Money = 200,
+            LastLogin = DateTime.UtcNow
+        };
+
+        await service.UpdateGameStateAsync("user1", request);
+
+        gameState.ActivePetId.Should().Be("pet1");
+        gameState.ActiveBackground.Should().Be("bg1");
+        gameState.Money.Should().Be(200);
+
+        mockRepo.Verify(r => r.SaveChangesAsync(), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateGameState_ShouldThrow_WhenNotFound()
+    {
+        var mockRepo = new Mock<IGameStateRepository>();
+
+        mockRepo.Setup(r => r.GetByUserIdAsync(It.IsAny<string>()))
+                .ReturnsAsync((GameState?)null);
+
+        var service = new GameStateService(mockRepo.Object);
+
+        var request = new UpdateGameStateRequestDto();
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            service.UpdateGameStateAsync("user1", request));
+    }
+
+    [Fact]
+    public async Task UpdateGameState_ShouldThrow_WhenMoneyNegative()
+    {
+        var mockRepo = new Mock<IGameStateRepository>();
+
+        mockRepo.Setup(r => r.GetByUserIdAsync(It.IsAny<string>()))
+                .ReturnsAsync(new GameState { Money = 100 });
+
+        var service = new GameStateService(mockRepo.Object);
+
+        var request = new UpdateGameStateRequestDto
+        {
+            Money = -50
+        };
+
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            service.UpdateGameStateAsync("user1", request));
+
+        mockRepo.Verify(r => r.SaveChangesAsync(), Times.Never);
+    }
+}

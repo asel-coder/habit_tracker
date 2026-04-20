@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 
 using Pawgress.Server.Models;
 using Pawgress.Server.Repositories;
+using Pawgress.Server.DTOs.GameState;
 
 namespace Pawgress.Server.Services;
 
@@ -64,4 +65,42 @@ public class GameStateService : IGameStateService
 
         return gameState;
     }
+
+    public async Task UpdateGameStateAsync(string userId, UpdateGameStateRequestDto request)
+    {
+        var gameState = await _repository.GetByUserIdAsync(userId);
+
+        if (gameState == null)
+        {
+            throw new InvalidOperationException("GameState not found");
+        }
+
+        // ✅ Update allowed fields
+        gameState.ActivePetId = request.ActivePetId;
+        gameState.ActiveBackground = request.ActiveBackgroundId;
+        
+        if (request.Money < 0)
+        {
+            throw new ArgumentException("Money cannot be negative");
+        }
+
+        
+        // ⚠️ Handle money carefully
+        if (request.Money >= 0)
+        {
+            gameState.Money = request.Money;
+        }
+
+        // ⚠️ Handle lastLogin carefully
+        if (request.LastLogin != default)
+        {
+            gameState.LastLogin = request.LastLogin;
+        }
+
+        // Optional: enforce server truth (stronger approach)
+        // gameState.LastLogin = DateTime.UtcNow;
+
+        await _repository.SaveChangesAsync();
+    }
+
 }

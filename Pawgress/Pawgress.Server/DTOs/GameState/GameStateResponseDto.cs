@@ -1,4 +1,4 @@
-namespace Pawgress.Server.Dtos;
+namespace Pawgress.Server.DTOs.GameState;
 
 public class GameStateResponseDto
 {

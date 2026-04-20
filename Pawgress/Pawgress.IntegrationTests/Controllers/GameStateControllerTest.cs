@@ -2,9 +2,11 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
+using System.Net.Http.Json;
 
 using FluentAssertions;
 using Xunit;
+
 
 using Microsoft.AspNetCore.Mvc.Testing;
 
@@ -110,5 +112,83 @@ public class GameStateControllerTests
         content.Should().Contain("money");
     }
 
+        [Fact]
+    public async Task PutGameState_ShouldReturnSuccess()
+    {
+        // Arrange
+        _client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", "test-token");
+
+        // Ensure GameState exists (important for your service logic)
+        await _client.GetAsync("/api/game-state");
+
+        var request = new
+        {
+            activePetId = "pet1",
+            activeBackgroundId = "bg1",
+            money = 100,
+            lastLogin = DateTime.UtcNow
+        };
+
+        // Act
+        var response = await _client.PutAsJsonAsync("/api/game-state", request);
+
+        // Assert
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        var content = await response.Content.ReadFromJsonAsync<SuccessResponse>();
+
+        content.Should().NotBeNull();
+        content!.Success.Should().BeTrue();
+    }
+    
+        [Fact]
+    public async Task PutGameState_ShouldReturn401_WhenNoToken()
+    {
+        // Arrange
+        // ❗ Ensure no Authorization header is present
+        _client.DefaultRequestHeaders.Authorization = null;
+
+        var request = new
+        {
+            activePetId = "pet1",
+            activeBackgroundId = "bg1",
+            money = 100,
+            lastLogin = DateTime.UtcNow
+        };
+
+        // Act
+        var response = await _client.PutAsJsonAsync("/api/game-state", request);
+
+        // Assert
+        response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+    }
+
+        [Fact]
+    public async Task PutGameState_ShouldReturn400_WhenInvalidBody()
+    {
+        // Arrange
+        _client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", "test-token");
+
+        // Ensure GameState exists (important!)
+        await _client.GetAsync("/api/game-state");
+
+        var request = new
+        {
+            activePetId = "pet1",
+            activeBackgroundId = "bg1",
+            money = -100, // ❌ invalid
+            lastLogin = DateTime.UtcNow
+        };
+
+        // Act
+        var response = await _client.PutAsJsonAsync("/api/game-state", request);
+
+        // Assert
+        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+    }
+
+    
     
 }
